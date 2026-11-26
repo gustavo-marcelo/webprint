@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebPrint — captura da aba</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
+    body { max-width: 900px; margin: 0 auto; padding: 24px; color: #1f2328; }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    .hint { margin: 0 0 16px; color: #57606a; }
+    .row { display: flex; gap: 8px; margin: 12px 0; }
+    button {
+      padding: 8px 14px; border: 1px solid #d0d7de; border-radius: 6px;
+      background: #f6f8fa; cursor: pointer; font-weight: 600;
+    }
+    button:hover:not(:disabled) { background: #eaeef2; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+    #status { min-height: 20px; margin: 12px 0; font-weight: 600; color: #1a7f37; }
+    #status.error { color: #cf222e; }
+    pre {
+      margin: 0; max-height: 60vh; overflow: auto; white-space: pre-wrap; word-break: break-all;
+      background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 12px;
+      font-size: 12px; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>WebPrint — captura da aba ativa</h1>
+  <p class="hint">Esta aba controla a captura. Ela permanece aberta mesmo se o popup for fechado. Não feche esta aba até o final.</p>
+
+  <div class="row">
+    <button id="btnStart" class="primary" type="button">Iniciar captura</button>
+    <button id="btnStop" type="button" disabled>Parar</button>
+  </div>
+
+  <div id="status"></div>
+  <pre id="log"></pre>
+
+  <script type="module" src="capture.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "output": {
+    "folder": "webprint-capturas",
+    "format": "png",
+    "sequenceDigits": 3,
+    "startAt": 1,
+    "conflictAction": "overwrite"
+  },
+  "capture": {
+    "settleMs": 300,
+    "preloadPass": true,
+    "preloadStepMs": 120,
+    "restoreScroll": true
+  }
+}

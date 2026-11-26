@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "WebPrint — Aba Ativa",
+  "version": "2.0.0",
+  "description": "Captura todas as telas da aba ativa e salva PNGs sequenciais derivados da URL.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Capturar aba ativa",
+    "default_popup": "popup.html"
+  }
+}

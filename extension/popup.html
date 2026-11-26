@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebPrint — Aba Ativa</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+    body { width: 440px; margin: 0; padding: 14px; color: #1f2328; }
+    h1 { margin: 0 0 4px; font-size: 16px; }
+    .hint { margin: 0 0 12px; color: #57606a; line-height: 1.4; }
+    fieldset { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #d0d7de; border-radius: 6px; }
+    legend { padding: 0 4px; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; }
+    .field.wide, .check { grid-column: 1 / -1; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; box-sizing: border-box; padding: 5px 7px;
+      border: 1px solid #d0d7de; border-radius: 6px; font: inherit;
+    }
+    input[type="checkbox"] { margin: 0; }
+    .row { display: flex; gap: 8px; margin: 10px 0; }
+    button {
+      flex: 1; padding: 7px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+      background: #f6f8fa; cursor: pointer; font-weight: 600;
+    }
+    button:hover:not(:disabled) { background: #eaeef2; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+    button.primary:hover:not(:disabled) { background: #1a5fd0; }
+    #status { min-height: 18px; margin: 8px 0; color: #1a7f37; line-height: 1.4; }
+    #status.error { color: #cf222e; }
+  </style>
+</head>
+<body>
+  <h1>WebPrint — Aba Ativa</h1>
+  <p class="hint">Clique no ícone da extensão estando na página desejada. Ela percorre essa aba tela a tela e salva <code>pagina_001.png</code>, <code>pagina_002.png</code>, etc. O progresso aparece na aba do painel; o popup pode ser fechado.</p>
+
+  <form id="settings" autocomplete="off">
+    <fieldset>
+      <legend>Saída</legend>
+      <div class="grid">
+        <label class="field wide">Pasta dentro de Downloads
+          <input id="folder" type="text" placeholder="webprint-capturas">
+        </label>
+        <label class="field">Formato
+          <select id="format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </label>
+        <label class="field">Dígitos do sequencial
+          <input id="sequenceDigits" type="number" min="1" max="6" step="1">
+        </label>
+        <label class="field">Número inicial
+          <input id="startAt" type="number" min="1" step="1">
+        </label>
+        <label class="field">Arquivos repetidos
+          <select id="conflictAction">
+            <option value="overwrite">Substituir</option>
+            <option value="uniquify">Manter ambos</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Captura</legend>
+      <div class="grid">
+        <label class="field">Espera após a rolagem (ms)
+          <input id="settleMs" type="number" min="0" max="5000" step="50">
+        </label>
+        <label class="field">Espera entre passos (ms)
+          <input id="preloadStepMs" type="number" min="0" max="5000" step="10">
+        </label>
+        <label class="check"><input id="preloadPass" type="checkbox"> Pré-carregar imagens (lazy-load)</label>
+        <label class="check"><input id="restoreScroll" type="checkbox"> Restaurar a rolagem original ao final</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="row">
+    <button id="btnReset" type="button">Restaurar padrões</button>
+    <button id="btnSave" type="button">Salvar ajustes</button>
+  </div>
+
+  <div class="row">
+    <button id="btnStart" class="primary" type="button">Capturar aba ativa</button>
+    <button id="btnPanel" type="button">Abrir painel</button>
+  </div>
+
+  <div id="status"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
